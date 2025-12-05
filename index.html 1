@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUNG TÂM Y TẾ KHẨN CẤP HOÀ LẠC</title>
+    
+    <style>
+        /* Màu chủ đạo: Hồng Pastel (#F8C8DC) */
+        :root {
+            --primary-color: #F8C8DC; 
+            --secondary-color: #A9A9A9;
+            --text-color: #333;
+            --button-hover: #E9B4C5;
+            --background-light: #FFFAFA;
+        }
+
+        /* CƠ BẢN */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-color);
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .title-vn {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .title-en {
+            font-size: 1em;
+            font-style: italic;
+            color: var(--text-color);
+            margin-top: 5px;
+        }
+
+        /* CONTAINER CHÍNH */
+        #app-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        /* FORM (ĐĂNG NHẬP/ĐĂNG KÝ) */
+        .auth-form {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .auth-form h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .auth-form input, .auth-form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid var(--secondary-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--button-hover);
+        }
+
+        .switch-link {
+            margin-top: 15px;
+            cursor: pointer;
+            color: var(--secondary-color);
+            font-size: 0.9em;
+        }
+
+        .switch-link:hover {
+            text-decoration: underline;
+            color: var(--text-color);
+        }
+
+        /* GIAO DIỆN SAU KHI ĐĂNG NHẬP */
+        .dashboard {
+            display: flex;
+            min-height: 60vh;
+        }
+
+        /* MENU BÊN TRÁI */
+        .sidebar {
+            width: 250px;
+            background-color: var(--background-light);
+            padding: 20px;
+            border-right: 1px solid var(--primary-color);
+        }
+
+        .sidebar h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul li button {
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 10px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1em;
+            color: var(--text-color);
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar ul li button:hover, .sidebar ul li button.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* NỘI DUNG CHÍNH */
+        .content-area {
+            flex-grow: 1;
+            padding: 20px 40px;
+        }
+
+        /* THANH ĐIỀU HƯỚNG TRÊN CÙNG */
+        .top-nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--button-hover);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+
+        .user-info .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: #666;
+        }
+
+        /* CÁC LỰA CHỌN LỚN Ở GIỮA */
+        .main-options {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .option-card {
+            flex: 1;
+            padding: 30px;
+            background-color: var(--background-light);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .option-card:hover {
+            background-color: var(--button-hover);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .option-card:hover h4 {
+            color: white;
+        }
+
+        .option-card h4 {
+            color: var(--primary-color);
+            margin-top: 10px;
+            font-size: 1.2em;
+        }
+
+        /* NỘI DUNG CÁC TRANG CON */
+        .sub-content h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--button-hover);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--secondary-color);
+            border-radius: 4px;
+            min-height: 100px;
+            box-sizing: border-box;
+        }
+        
+        /* Cập nhật trong form */
+        .sub-content input, .sub-content select, .sub-content textarea {
+             padding: 10px;
+             border: 1px solid var(--secondary-color);
+             border-radius: 4px;
+             width: 100%;
+             box-sizing: border-box;
+             margin-top: 5px;
+        }
+        
+        /* Hỗ trợ Online FAQ section */
+        .faq-section {
+            margin-top: 20px;
+        }
+
+        /* HỖ TRỢ KHẨN CẤP */
+        .emergency-support {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #FF0000;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-text">
+            <div class="title-vn">TRUNG TÂM Y TẾ KHẨN CẤP HOÀ LẠC - ĐẠI HỌC QUỐC GIA HÀ NỘI</div>
+            <div class="title-en">HOA LAC EMERGENCY MEDICAL CENTER - VIETNAM NATIONAL UNIVERSITY, HANOI</div>
+        </div>
+    </header>
+
+    <main id="app-container">
+        </main>
+
+    <div class="emergency-support">
+        Số điện thoại hỗ trợ khẩn cấp 24/7: **0868.115.115**
+    </div>
+
+    <script>
+        // DỮ LIỆU GIẢ ĐỊNH
+        const FAKE_USER_DATA = {
+            username: "nguyenvana",
+            hoTen: "Nguyễn Văn A",
+            ngaySinh: "15/05/2004",
+            truong: "Đại học Quốc gia Hà Nội (VNU)",
+            lop: "K68 - Công nghệ Thông tin",
+            diaChi: "Khu tập thể KTX VNU Hòa Lạc",
+            sdt: "0987.654.321",
+            sdtNguoiThan: "0912.345.678",
+            email: "vana@vnu.edu.vn",
+            // Hồ sơ bệnh án
+            tienSuBenh: "Dị ứng với phấn hoa, Đau dạ dày nhẹ do stress.",
+            quaTrinhTheoDoi: [
+                { ngay: "01/10/2025", trieuChung: "Sốt nhẹ, đau họng.", chanDoan: "Viêm họng cấp.", dieuTri: "Nghỉ ngơi, dùng kháng sinh Amoxicillin (7 ngày).", bacSi: "BS. Trần Thị B" },
+                { ngay: "20/11/2025", trieuChung: "Stress, khó ngủ, lo âu.", chanDoan: "Rối loạn lo âu nhẹ.", dieuTri: "Tư vấn tâm lý, hướng dẫn kỹ thuật thư giãn.", bacSi: "Chuyên gia Tâm lý. Lê Văn C" }
+            ]
+        };
+
+        const appContainer = document.getElementById('app-container');
+        let isLoggedIn = false;
+
+        // --- HÀM RENDER CÁC GIAO DIỆN ---
+
+        function renderLoginRegister(mode = 'login') {
+            const formHTML = mode === 'login' ? renderLoginForm() : renderRegisterForm();
+            appContainer.innerHTML = `<div class="auth-form" id="auth-form-container">${formHTML}</div>`;
+        }
+        
+        function renderLoginForm() {
+            return `
+                <h2 data-action="toggle-mode" data-mode="login">ĐĂNG NHẬP</h2>
+                <input type="text" id="login-username" placeholder="Tên đăng nhập (nguyenvana)" value="nguyenvana" required>
+                <input type="password" id="login-password" placeholder="Mật khẩu (123456)" value="123456" required>
+                <button class="btn" data-action="login">Đăng Nhập</button>
+                <p class="switch-link" data-action="switch-mode" data-mode="register">Chưa có tài khoản? Đăng ký ngay!</p>
+            `;
+        }
+
+        function renderRegisterForm() {
+            return `
+                <h2 data-action="toggle-mode" data-mode="register">ĐĂNG KÝ TÀI KHOẢN</h2>
+                <input type="text" placeholder="Họ và Tên (*)" required>
+                <input type="text" id="register-username" placeholder="Tên đăng nhập (*)" required>
+                <input type="password" id="register-password" placeholder="Mật khẩu (*)" required>
+                <input type="date" placeholder="Ngày tháng năm sinh (*)" required>
+                <select required>
+                    <option value="">Chọn Trường (*)</option>
+                    <option>Đại học Quốc gia Hà Nội</option>
+                    <option>Trường khác</option>
+                </select>
+                <input type="text" placeholder="Địa chỉ nhà / KTX (*)" required>
+                <input type="tel" placeholder="Số điện thoại cá nhân (*)" required>
+                <input type="tel" placeholder="Số điện thoại người thân" required>
+                <button class="btn" data-action="register">Đăng Ký</button>
+                <p class="switch-link" data-action="switch-mode" data-mode="login">Đã có tài khoản? Đăng nhập!</p>
+            `;
+        }
+        
+        function renderDashboard(content = renderHomePage(), activePage = 'home') {
+            appContainer.innerHTML = `
+                <div class="dashboard">
+                    <div class="sidebar">
+                        <h3>MENU</h3>
+                        <ul>
+                            <li><button class="menu-item ${activePage === 'home' ? 'active' : ''}" data-action="navigate" data-page="home">Trang Chủ</button></li>
+                            <li><button class="menu-item ${activePage === 'hosobenh' ? 'active' : ''}" data-action="navigate" data-page="hosobenh">Hồ Sơ Bệnh Án</button></li>
+                            <li><button class="menu-item ${activePage === 'tuvantamly' ? 'active' : ''}" data-action="navigate" data-page="tuvantamly">Tư Vấn Tâm Lý</button></li>
+                            <li><button class="menu-item ${activePage === 'hotroonl' ? 'active' : ''}" data-action="navigate" data-page="hotroonl">Cần Hỗ Trợ Online</button></li>
+                        </ul>
+                    </div>
+                    <div class="content-area">
+                        <div class="top-nav">
+                            <div class="user-info">
+                                <div class="user-avatar">${FAKE_USER_DATA.hoTen[0]}</div>
+                                <span>**${FAKE_USER_DATA.hoTen}**</span>
+                            </div>
+                            <button class="logout-btn" data-action="logout">Đăng Xuất</button>
+                        </div>
+                        <div class="main-content" id="main-content">
+                            ${content}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHomePage() {
+            return `
+                <h2>Chào mừng, ${FAKE_USER_DATA.hoTen}!</h2>
+                <p>Chọn một chức năng để bắt đầu:</p>
+                <div class="main-options">
+                    <div class="option-card" data-action="navigate" data-page="hosobenh">
+                        <h4>Hồ Sơ Bệnh Án</h4>
+                        <p>Xem, điền và cập nhật thông tin sức khỏe cá nhân.</p>
+                    </div>
+                    <div class="option-card" data-action="navigate" data-page="tuvantamly">
+                        <h4>Tư Vấn Tâm Lý</h4>
+                        <p>Đặt lịch hẹn, kết nối với chuyên gia tâm lý.</p>
+                    </div>
+                    <div class="option-card" data-action="navigate" data-page="hotroonl">
+                        <h4>Cần Hỗ Trợ Online</h4>
+                        <p>Tra cứu thông tin, đặt câu hỏi nhanh với đội ngũ y tế.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHoSoBenh() {
+            return `
+                <div class="sub-content">
+                    <h3>HỒ SƠ BỆNH ÁN CÁ NHÂN</h3>
+                    <form id="profile-form">
+                        <div class="form-group">
+                            <label>Họ và Tên:</label>
+                            <input type="text" value="${FAKE_USER_DATA.hoTen}" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Ngày sinh:</label>
+                            <input type="text" value="${FAKE_USER_DATA.ngaySinh}" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Trường / Lớp:</label>
+                            <input type="text" value="${FAKE_USER_DATA.truong} - ${FAKE_USER_DATA.lop}" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Địa chỉ nhà / KTX (Có thể cập nhật):</label>
+                            <input type="text" id="address" value="${FAKE_USER_DATA.diaChi}">
+                        </div>
+                        <h3 style="margin-top: 30px;">QUÁ TRÌNH THEO DÕI BỆNH</h3>
+                        <div class="form-group">
+                            <label for="history">Tiền sử bệnh (Có thể cập nhật):</label>
+                            <textarea id="history">${FAKE_USER_DATA.tienSuBenh}</textarea>
+                        </div>
+                        
+                        <h4 style="color: var(--text-color); margin-top: 20px;">Lịch sử khám/điều trị:</h4>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                            <thead>
+                                <tr style="background-color: var(--button-hover); color: white;">
+                                    <th style="border: 1px solid white; padding: 10px;">Ngày</th>
+                                    <th style="border: 1px solid white; padding
